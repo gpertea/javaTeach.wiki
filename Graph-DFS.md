@@ -30,9 +30,11 @@ In this application the DFS should actually stop the recursion in the pseudocode
 
 Keeping track of the traversal "paths" during DFS should be easy as it mirrors the recursion stack -- the order in which the parameter Vertex v is assigned to an actual vertex in the graph in the call stack for `recursiveDFS(v)`.
 
-Keeping track of the actual path in Java, in this recursive implementation of DFS, can be implemented using a `Stack< Vertex<T> >` (using our Graph generic class implementation), and this stack should simply mirror the __call stack__ with respect to the current `Vertex v`. So if we want to keep track of the path to the current vertex, this stack can be passed as the second parameter to the `recursiveDFS()` method. The pseudocode can look like this:
+Keeping track of the actual path in Java, in this recursive implementation of DFS, can be implemented using a `Stack< Vertex<T> >` (using our Graph generic class implementation), and this stack should simply mirror the __call stack__ with respect to the current `Vertex v`: we should __push__ vertex v onto this stack when entering `recursiveDFS()`, and __pop__ it off the stack just before exiting `recursiveDFS()`. 
+ So if we want to keep track of the path to the current vertex, we create this stack data structure as an external variable (or we can pass it as a second parameter to the `recursiveDFS()` method, but that would make the recursive call unnecessarily costly). The pseudocode can look like this:
 ```java
-let path be a Stack<Vertex> 
+
+path = new Stack<Vertex>() 
 recursiveDFS(Vertex v) :
    path.push(v)
    v.visited = true
@@ -42,5 +44,15 @@ recursiveDFS(Vertex v) :
    path.pop(v)
 ```
 
-Inspecting the value of the `path` variable at any point (e.g. printing it) after path.push(v) can show the full traversal path from the source vertex (the one passed for the very first call to _recursiveDFS()_) to the current vertex v being visited.
+Inspecting the value of the `path` variable at any point (e.g. printing it) after `path.push(v)` can show the full traversal path from the source vertex (the one passed for the very first call to _recursiveDFS()_) to the current vertex v being visited. 
+~/src/javaTeach.wiki/images/
+So if we want to show the path to the current vertex v being visited, we would simply show the content of this `path` Stack. 
+
+__Practice__: please implement the above `recursiveDFS()` method in the Graph class and apply it to this graph:
+
+![Simple Cyclic Graph](images/graph-dfs-crop.jpg)
+
+Printing such paths would not be very useful to do for every vertex we visit, because many "paths" shown this way would be rather redundant as they are just parts of the "longer" paths covering them (they are "sub-paths"). So we'd rather show only the "longest" unique paths, those corresponding to each "complete" traversal up to a vertex where we start backtracking, right?
+
+__Note:__ when implementing the `recursiveDFS()` method for our Graph class, `path` should be a (protected or private) instance variable (field) of the Graph class. 
 
