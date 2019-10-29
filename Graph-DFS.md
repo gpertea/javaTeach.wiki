@@ -13,10 +13,17 @@ Because a generic graph can have back-edges which can generate cycles, we need t
 The simplest and most intuitive implementation of a DFS traversal algorithm is by using __recursion__.
 Here it is the pseudocode (using some naming convention loosely based on our __Graph__ java class implementation):
 ``` java
-recursiveDFS(Vertex src) :
-   src.visited = true
+recursiveDFS(Vertex v) :
+   v.visited = true
    for each edge e in src.adjList:
        if not e.to.visited
            recursiveDFS(e.to)
 ```
 
+Notice on the animation above that there is an implicit "stack" of visited nodes involved in this traversal algorithm. As the recursion goes deeper, the current vertex v passed to the recursiveDFS(v) procedure is pushed onto the stack and the recursion moves on to the unvisited "neighbors" (linked vertexes) of v. When those neighbors are processed, the stack is "popped" as recursiveDFS() returns so the recursion continues with the next neighbor of the predecessor vertex and so on. When the "for each edge e" loop in the pseudocode above does not find find any unvisited neighbor for vertex v the recursion stops. 
+
+An interesting application of the DFS algorithm could be finding a path to the exit in a maze, where each "corner" or crossroad in a maze is a vertex (and so are the start and exit locations), and a corridor connecting them is an edge in a graph representation of a maze:
+
+![Graph DFS](images/DFS_maze.gif)
+
+In this application the DFS should actually stop the recursion in the pseudocode when `e.to.visited` is the same with the exit location (vertex).
