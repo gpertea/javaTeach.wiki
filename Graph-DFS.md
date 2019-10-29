@@ -26,4 +26,6 @@ An interesting application of the DFS algorithm could be finding a path to the e
 
 ![Graph DFS](images/DFS_maze.gif)
 
-In this application the DFS should actually stop the recursion in the pseudocode when `e.to.visited` is the same with the exit location (vertex).
+In this application the DFS should actually stop the recursion in the pseudocode above when `e.to` is the same with the exit location (vertex) - that's how the maze was "solved", when an "exit path" was found.
+
+Keeping track of the traversal "paths" during DFS should be easy as it mirrors the recursion stack (the order in which Vertex v instances are in the call stack for `recursiveDFS(v)`.
