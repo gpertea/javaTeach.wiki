@@ -53,7 +53,7 @@ Implement and apply the above `recursiveDFS()` method in the Graph class and app
 
 ![Simple Cyclic Graph](images/graph-dfs-crop.jpg)
 
-You should use a Graph<String> and use "V0", "V1" etc. as vertex data, instead of the simple numbers there. 
+You should use a `Graph<String>` and use "V0", "V1" etc. as vertex data, instead of the simple numbers there. 
 You may want to modify the `toString()` method of the `Vertex` class so it no longer prints the `adjList` content, but just the vertex data. Use `addVertex()` and `addUndirectedEdge()` methods to build the graph above and then call recursiveDFS("V0"). This requirement translates into implementing _two_ `recursiveDFS()` methods, with these prototypes:
 ```java
 public void recursiveDFS(Vertex<T> v) //this is implemented following the pseudocode above
@@ -69,6 +69,6 @@ The `recursiveDFS(Vertex<T> v)` method should also print the current vertex bein
 As you implement and run the practice code above you will notice that some of the traversal paths printed there are quite redundant (and the one consisting of just `V0` is just silly, right?). Printing such paths is not very useful to do for every vertex we visit, because many "paths" shown this way would be rather redundant as they are just parts of the "longer" paths covering them (they are "sub-paths"). 
 So we'd rather show only the "longest" unique paths, those corresponding to each _"complete"_ traversal, which is a path leading _up to a vertex where we start backtracking_, right? So we should only print the content of the path stack when we reach an _end of a path_, i.e. a vertex for which there are no adjacent vertexes that aren't visited yet. How do you do that?
 
-__Hint__: use a `boolean pathEnd` variable in `recursiveDFS()` which is true only if no adjacent unvisited vertexes were found for Vertex `v`. That means that __no further recursion__ will take place at that vertex v, which means there is no path "forward" from there into any "unexplored" vertexes.  So if 'pathEnd` is true after that `for` loop, _only then_ you should print the `path` stack.
+__Hint__: use a `boolean pathEnd` variable in `recursiveDFS()` which is true only if no adjacent unvisited vertexes were found for Vertex `v`. That means that __no further recursion__ will take place at that vertex v, which means there is no path "forward" from there into any "unexplored" vertexes.  So if `pathEnd` is true after that `for` loop, _only then_ you should print the `path` stack.
 
 
