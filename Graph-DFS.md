@@ -28,4 +28,19 @@ An interesting application of the DFS algorithm could be finding a path to the e
 
 In this application the DFS should actually stop the recursion in the pseudocode above when `e.to` is the same with the exit location (vertex) - that's how the maze was "solved", when an "exit path" was found.
 
-Keeping track of the traversal "paths" during DFS should be easy as it mirrors the recursion stack (the order in which Vertex v instances are in the call stack for `recursiveDFS(v)`.
+Keeping track of the traversal "paths" during DFS should be easy as it mirrors the recursion stack -- the order in which the parameter Vertex v is assigned to an actual vertex in the graph in the call stack for `recursiveDFS(v)`.
+
+Keeping track of the actual path in Java, in this recursive implementation of DFS, can be implemented using a `Stack< Vertex<T> >` (using our Graph generic class implementation), and this stack should simply mirror the __call stack__ with respect to the current `Vertex v`. So if we want to keep track of the path to the current vertex, this stack can be passed as the second parameter to the `recursiveDFS()` method. The pseudocode can look like this:
+```java
+let path be a Stack<Vertex> 
+recursiveDFS(Vertex v) :
+   path.push(v)
+   v.visited = true
+   for each edge e in src.adjList:
+       if not e.to.visited
+           recursiveDFS(e.to)
+   path.pop(v)
+```
+
+Inspecting the value of the `path` variable at any point (e.g. printing it) after path.push(v) can show the full traversal path from the source vertex (the one passed for the very first call to _recursiveDFS()_) to the current vertex v being visited.
+
